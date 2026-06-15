@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alke Wallet – Iniciar sesión</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #75246E;
+      --surface:  #E6199F;
+      --border:   #F5F5F5;
+      --accent:   #0A0A0A;
+      --accent2:  #0A0A0A;
+      --success:  #F5F5F5;
+      --danger:   #F5F5F5;
+      --text:     #F5F5F5;
+      --muted:    #0A0A0A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* decorative gradient orbs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(79,142,247,.18) 0%, transparent 70%);
+      top: -120px; left: -120px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(123,92,245,.15) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      pointer-events: none;
+    }
+    .card-login {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .brand {
+      display: flex; align-items: center; gap: .6rem;
+      margin-bottom: 2rem;
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: -.3px;
+    }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem; font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    .subtitle { color: var(--muted); font-size: .9rem; margin-bottom: 1.8rem; }
+    label { font-size: .82rem; color: var(--muted); margin-bottom: .35rem; display: block; font-weight: 500; letter-spacing: .03em; }
+    .form-control {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: .7rem 1rem;
+      font-size: .95rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus {
+      background: var(--bg);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,142,247,.15);
+      color: var(--text);
+      outline: none;
+    }
+    .form-control::placeholder { color: var(--muted); opacity: .6; }
+    .btn-login {
+      width: 100%;
+      padding: .75rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 10px;
+      color: #fff; font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; margin-top: 1.2rem;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-login:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+    .demo-hint {
+      margin-top: 1.2rem; text-align: center;
+      font-size: .78rem; color: var(--muted);
+    }
+    .demo-hint span { color: var(--accent); cursor: pointer; }
+    /* Bootstrap alert overrides */
+    .alert {
+      border-radius: 10px; font-size: .88rem;
+      border: none; margin-top: 1rem;
+    }
+    .alert-success { background: rgba(34,197,94,.15); color: #4ade80; }
+    .alert-danger  { background: rgba(239,68,68,.15);  color: #f87171; }
+    #alert-container { min-height: 0; }
+  </style>
+</head>
+<body>
+<div class="card-login">
+  <div class="brand">
+    <div class="brand-icon">💳</div>
+    <span class="brand-name">Alke Wallet</span>
+  </div>
+
+  <h2>Bienvenido</h2>
+  <p class="subtitle">Ingresá a tu billetera digital</p>
+
+  <div id="alert-container"></div>
+
+  <form id="loginForm" novalidate>
+    <div class="mb-3">
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" class="form-control" placeholder="usuario@email.com" required/>
+    </div>
+    <div class="mb-1">
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" class="form-control" placeholder="••••••••" required/>
+    </div>
+    <button type="submit" class="btn-login">Ingresar</button>
+  </form>
+
+  <p class="demo-hint">Demo: <span id="fillDemo">completar con datos de prueba</span></p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Fill demo credentials
+  $('#fillDemo').click(function () {
+    $('#email').val('usuario@walletapp.com');
+    $('#password').val('demo1234');
+  });
+
+  // Form submit with jQuery
+  $('#loginForm').submit(function (e) {
+    e.preventDefault();
+    const email    = $('#email').val().trim();
+    const password = $('#password').val().trim();
+    const $alert   = $('#alert-container');
+
+    if (!email || !password) {
+      $alert.html('<div class="alert alert-danger">Por favor completá todos los campos.</div>');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      $alert.html('<div class="alert alert-danger">El correo electrónico no es válido.</div>');
+      return;
+    }
+    if (password.length < 6) {
+      $alert.html('<div class="alert alert-danger">La contraseña debe tener al menos 6 caracteres.</div>');
+      return;
+    }
+
+    // Simulated auth – any valid-format credentials pass
+    localStorage.setItem('walletUser', email);
+    if (!localStorage.getItem('walletBalance')) {
+      localStorage.setItem('walletBalance', '25000');
+    }
+    if (!localStorage.getItem('walletTransactions')) {
+      localStorage.setItem('walletTransactions', JSON.stringify([]));
+    }
+
+    $alert.html('<div class="alert alert-success">✓ Inicio de sesión exitoso. Redirigiendo…</div>');
+
+    setTimeout(function () {
+      window.location.href = 'menu.html';
+    }, 1200);
+  });
+</script>
+</body>
+</html>

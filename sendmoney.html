@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WalletApp – Enviar dinero</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --bg:       #75246E;
+      --surface:  #E6199F;
+      --border:   #F5F5F5;
+      --accent:   #0A0A0A;
+      --accent2:  #0A0A0A;
+      --success:  #F5F5F5;
+      --danger:   #F5F5F5;
+      --text:     #F5F5F5;
+      --muted:    #0A0A0A }
+
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; padding-bottom: 3rem; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .back-btn { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); padding: .3rem .7rem; cursor: pointer; font-size: .85rem; transition: color .2s; }
+    .back-btn:hover { color: var(--text); }
+    .page-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; }
+
+    .container-main { max-width: 540px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* balance pill */
+    .balance-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 40px; padding: .5rem 1.2rem; display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; font-size: .88rem; }
+    .balance-pill-amount { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent); }
+
+    /* section titles */
+    h3 { font-family: 'Space Grotesk', sans-serif; font-size: .85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .8rem; }
+
+    /* search bar */
+    .search-row { display: flex; gap: .6rem; margin-bottom: 1.2rem; }
+    .form-control { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: .65rem 1rem; font-size: .9rem; transition: border-color .2s, box-shadow .2s; width: 100%; }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,142,247,.15); color: var(--text); outline: none; background: var(--bg); }
+    .form-control::placeholder { color: var(--muted); opacity: .6; }
+    .btn-search { background: var(--accent); border: none; border-radius: 10px; color: #fff; padding: .65rem 1.1rem; cursor: pointer; font-size: .85rem; white-space: nowrap; }
+
+    /* contact cards */
+    #contactList { margin-bottom: 1.5rem; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: .7rem;
+      display: flex; align-items: center; gap: 1rem; cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .contact-card:hover { border-color: var(--accent); }
+    .contact-card.selected { border-color: var(--accent); background: rgba(79,142,247,.07); box-shadow: 0 0 0 1px var(--accent); }
+    .contact-avatar {
+      width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .95rem; }
+    .contact-alias { font-size: .78rem; color: var(--muted); }
+    .contact-cbu  { font-size: .72rem; color: var(--muted); }
+    .no-results { color: var(--muted); font-size: .88rem; text-align: center; padding: 1rem; }
+
+    /* add contact form */
+    #addContactSection { display: none; background: var(--surface); border: 1px solid var(--accent); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    #addContactSection h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; }
+    label { font-size: .8rem; color: var(--muted); display: block; margin-bottom: .3rem; font-weight: 500; letter-spacing: .03em; }
+    .btn-add-row { display: flex; gap: .6rem; margin-top: .8rem; }
+    .btn-save-contact { flex:1; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; border-radius: 10px; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: .9rem; font-weight: 600; padding: .65rem; cursor: pointer; }
+    .btn-cancel-contact { background: none; border: 1px solid var(--border); border-radius: 10px; color: var(--muted); padding: .65rem 1rem; cursor: pointer; font-size: .88rem; }
+    .btn-toggle-add { background: none; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); padding: .75rem 1.2rem; width: 100%; cursor: pointer; font-size: .88rem; transition: border-color .2s, color .2s; margin-bottom: 1.5rem; }
+    .btn-toggle-add:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* send amount section */
+    #sendSection { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    #sendSection h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+    .btn-send-money {
+      width: 100%; padding: .8rem;
+      background: linear-gradient(135deg, #22C55E, #16A34A);
+      border: none; border-radius: 12px; color: #fff;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; margin-top: .8rem; transition: opacity .2s, transform .15s;
+    }
+    .btn-send-money:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* alerts / confirmation */
+    .alert { border-radius: 10px; border: none; font-size: .88rem; margin-top: .8rem; }
+    .alert-success { background: rgba(34,197,94,.15); color: #4ade80; }
+    .alert-danger  { background: rgba(239,68,68,.15);  color: #f87171; }
+    .alert-info    { background: rgba(79,142,247,.12); color: var(--accent); }
+
+    /* color palette for avatars */
+    .av-blue   { background: rgba(79,142,247,.2);  color: var(--accent); }
+    .av-purple { background: rgba(123,92,245,.2);  color: #a78bfa; }
+    .av-green  { background: rgba(34,197,94,.2);   color: #4ade80; }
+    .av-orange { background: rgba(251,146,60,.2);  color: #fb923c; }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <button class="back-btn" id="backBtn">← Volver</button>
+  <span class="page-title">Enviar dinero</span>
+</div>
+
+<div class="container-main">
+  <!-- Balance -->
+  <div class="balance-pill">
+    <span>Disponible:</span>
+    <span class="balance-pill-amount" id="balancePill">$0</span>
+  </div>
+
+  <!-- Search -->
+  <h3>Agenda de contactos</h3>
+  <div class="search-row">
+    <input type="text" id="searchInput" class="form-control" placeholder="Buscar por nombre o alias…"/>
+    <button class="btn-search" id="searchBtn">Buscar</button>
+  </div>
+
+  <!-- Contact list -->
+  <div id="contactList"></div>
+
+  <!-- Toggle add form -->
+  <button class="btn-toggle-add" id="toggleAddBtn">+ Agregar nuevo contacto</button>
+
+  <!-- Add contact form (hidden by default) -->
+  <div id="addContactSection">
+    <h4>Nuevo contacto</h4>
+    <div id="addAlert"></div>
+    <div class="mb-2">
+      <label for="newName">Nombre completo *</label>
+      <input type="text" id="newName" class="form-control" placeholder="Ej: María González"/>
+    </div>
+    <div class="mb-2">
+      <label for="newAlias">Alias *</label>
+      <input type="text" id="newAlias" class="form-control" placeholder="Ej: maria.gonzalez"/>
+    </div>
+    <div class="mb-2">
+      <label for="newCBU">CBU (22 dígitos) *</label>
+      <input type="text" id="newCBU" class="form-control" placeholder="0000000000000000000000" maxlength="22"/>
+    </div>
+    <div class="btn-add-row">
+      <button class="btn-save-contact" id="saveContactBtn">Guardar contacto</button>
+      <button class="btn-cancel-contact" id="cancelAddBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Send money section (shown when a contact is selected) -->
+  <div id="sendSection">
+    <h4>Enviar a: <span id="selectedName" style="color:var(--accent)"></span></h4>
+    <div id="sendAlert"></div>
+    <div class="mb-2">
+      <label for="sendAmount">Monto ($) *</label>
+      <input type="number" id="sendAmount" class="form-control" placeholder="0.00" min="1"/>
+    </div>
+    <div class="mb-2">
+      <label for="sendDesc">Descripción (opcional)</label>
+      <input type="text" id="sendDesc" class="form-control" placeholder="Ej: Pago alquiler"/>
+    </div>
+    <button class="btn-send-money" id="confirmSendBtn">Enviar dinero 💸</button>
+  </div>
+
+  <!-- Confirmation message -->
+  <div id="confirmMsg"></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  if (!localStorage.getItem('walletUser')) { window.location.href = 'login.html'; }
+
+  // Default contacts
+  const defaultContacts = [
+    { id: 1, name: 'Carlos Rodríguez', alias: 'carlos.rod', cbu: '0000003100012345678901', color: 'av-blue' },
+    { id: 2, name: 'Ana López',        alias: 'ana.lopez',  cbu: '0000007900087654321098', color: 'av-purple' },
+    { id: 3, name: 'Martín García',    alias: 'martin.g',   cbu: '0000003100019876543210', color: 'av-green' },
+    { id: 4, name: 'Sofía Martínez',   alias: 'sofi.mart',  cbu: '0000007900011234567890', color: 'av-orange' },
+  ];
+
+  let contacts = JSON.parse(localStorage.getItem('walletContacts') || 'null') || defaultContacts;
+  let selectedContact = null;
+  let currentBalance = parseFloat(localStorage.getItem('walletBalance')) || 0;
+
+  $('#balancePill').text('$' + currentBalance.toLocaleString('es-AR'));
+  $('#backBtn').click(function () { window.location.href = 'menu.html'; });
+
+  function initials(name) {
+    return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  }
+
+  function renderContacts(list) {
+    const $list = $('#contactList');
+    $list.empty();
+    if (list.length === 0) {
+      $list.html('<div class="no-results">No se encontraron contactos.</div>');
+      return;
+    }
+    list.forEach(function (c) {
+      const selected = selectedContact && selectedContact.id === c.id ? ' selected' : '';
+      $list.append(
+        '<div class="contact-card' + selected + '" data-id="' + c.id + '">' +
+          '<div class="contact-avatar ' + c.color + '">' + initials(c.name) + '</div>' +
+          '<div>' +
+            '<div class="contact-name">' + c.name + '</div>' +
+            '<div class="contact-alias">$' + c.alias + '</div>' +
+            '<div class="contact-cbu">CBU: ' + c.cbu + '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+  }
+
+  renderContacts(contacts);
+
+  // Select contact
+  $(document).on('click', '.contact-card', function () {
+    const id = parseInt($(this).data('id'));
+    selectedContact = contacts.find(c => c.id === id);
+    renderContacts(contacts);
+    $('#selectedName').text(selectedContact.name);
+    $('#sendSection').slideDown(200);
+  });
+
+  // Search
+  $('#searchBtn').click(function () {
+    const q = $('#searchInput').val().trim().toLowerCase();
+    const filtered = contacts.filter(c => c.name.toLowerCase().includes(q) || c.alias.toLowerCase().includes(q));
+    renderContacts(filtered);
+  });
+  $('#searchInput').on('keypress', function (e) {
+    if (e.key === 'Enter') $('#searchBtn').click();
+  });
+
+  // Toggle add contact form
+  $('#toggleAddBtn').click(function () {
+    $('#addContactSection').slideToggle(200);
+    $(this).text($('#addContactSection').is(':visible') ? '✕ Cerrar' : '+ Agregar nuevo contacto');
+  });
+  $('#cancelAddBtn').click(function () {
+    $('#addContactSection').slideUp(200);
+    $('#toggleAddBtn').text('+ Agregar nuevo contacto');
+    $('#newName, #newAlias, #newCBU').val('');
+    $('#addAlert').empty();
+  });
+
+  // Save new contact
+  $('#saveContactBtn').click(function () {
+    const name  = $('#newName').val().trim();
+    const alias = $('#newAlias').val().trim();
+    const cbu   = $('#newCBU').val().trim();
+    const colors = ['av-blue', 'av-purple', 'av-green', 'av-orange'];
+
+    if (!name || !alias || !cbu) {
+      $('#addAlert').html('<div class="alert alert-danger">Completá todos los campos obligatorios.</div>');
+      return;
+    }
+    if (!/^\d{22}$/.test(cbu)) {
+      $('#addAlert').html('<div class="alert alert-danger">El CBU debe tener exactamente 22 dígitos.</div>');
+      return;
+    }
+
+    const newContact = {
+      id: Date.now(), name, alias, cbu,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    };
+    contacts.push(newContact);
+    localStorage.setItem('walletContacts', JSON.stringify(contacts));
+    renderContacts(contacts);
+    $('#cancelAddBtn').click();
+    $('#addAlert').html('<div class="alert alert-success">✓ Contacto guardado.</div>');
+  });
+
+  // Confirm send
+  $('#confirmSendBtn').click(function () {
+    const amount = parseFloat($('#sendAmount').val());
+    const desc   = $('#sendDesc').val().trim() || 'Transferencia';
+
+    if (!amount || amount <= 0) {
+      $('#sendAlert').html('<div class="alert alert-danger">Ingresá un monto válido.</div>');
+      return;
+    }
+    if (amount > currentBalance) {
+      $('#sendAlert').html('<div class="alert alert-danger">Saldo insuficiente. Disponible: $' + currentBalance.toLocaleString('es-AR') + '</div>');
+      return;
+    }
+
+    // Update balance
+    currentBalance -= amount;
+    localStorage.setItem('walletBalance', currentBalance.toString());
+
+    // Save transaction
+    const txs = JSON.parse(localStorage.getItem('walletTransactions') || '[]');
+    txs.unshift({
+      id: Date.now(), tipo: 'transferencia', monto: amount,
+      descripcion: desc + ' → ' + selectedContact.name,
+      fecha: new Date().toLocaleDateString('es-AR'),
+      hora: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
+    });
+    localStorage.setItem('walletTransactions', JSON.stringify(txs));
+
+    $('#balancePill').text('$' + currentBalance.toLocaleString('es-AR'));
+    $('#sendSection').slideUp(200);
+    selectedContact = null;
+    renderContacts(contacts);
+
+    // Confirmation message at bottom
+    $('#confirmMsg').html(
+      '<div class="alert alert-success" style="margin-top:1rem">' +
+        '✓ Enviaste <strong>$' + amount.toLocaleString('es-AR') + '</strong> a ' + selectedContact?.name + ' correctamente.' +
+      '</div>'
+    );
+
+    setTimeout(function () { $('#confirmMsg').fadeOut(800, function () { $(this).empty().show(); }); }, 4000);
+  });
+</script>
+</body>
+</html>

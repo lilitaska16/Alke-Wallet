@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>"Alke Wallet"– Índice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #75246E;
+      --surface: #E6199F;
+      --border:  #F5F5F5;
+      --accent:  #0A0A0A;
+      --text:    #F5F5F5;
+      --muted:   #0A0A0A;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero { text-align: center; margin-bottom: 2.5rem; }
+    .brand-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--accent), #333);
+      border-radius: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 700;
+      margin-bottom: .4rem;
+    }
+    .hero p { font-size: .95rem; color: rgba(245,245,245,.7); }
+
+    /* Flow */
+    .flow-section { margin-bottom: 2.5rem; width: 100%; max-width: 700px; }
+    .section-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(245,245,245,.5);
+      margin-bottom: .9rem;
+    }
+    .flow {
+      display: flex; align-items: center; gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .4rem .9rem;
+      font-size: .82rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .flow-arrow { color: rgba(245,245,245,.4); font-size: 1rem; }
+    .flow-sep { color: rgba(245,245,245,.3); font-size: 1rem; padding: 0 .2rem; }
+
+    /* Cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      width: 100%; max-width: 700px;
+    }
+    .card-link {
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem 1.2rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      transition: transform .15s, box-shadow .15s, border-color .15s;
+    }
+    .card-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      border-color: rgba(245,245,245,.6);
+    }
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: .3rem;
+    }
+    .card-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text);
+    }
+    .card-file {
+      font-size: .72rem;
+      color: rgba(245,245,245,.45);
+      font-family: 'Courier New', monospace;
+      margin-bottom: .1rem;
+    }
+    .card-desc {
+      font-size: .82rem;
+      color: rgba(245,245,245,.7);
+      line-height: 1.5;
+    }
+    .card-badge {
+      display: inline-block;
+      margin-top: .4rem;
+      font-size: .68rem; font-weight: 600;
+      letter-spacing: .05em; text-transform: uppercase;
+      padding: .2rem .6rem;
+      border-radius: 20px;
+    }
+    .badge-auth  { background: rgba(123,92,245,.2); color: #c4b5fd; }
+    .badge-main  { background: rgba(34,197,94,.15);  color: #4ade80; }
+    .badge-ops   { background: rgba(79,142,247,.15); color: #93c5fd; }
+    .badge-query { background: rgba(251,146,60,.15); color: #fdba74; }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      font-size: .75rem;
+      color: rgba(245,245,245,.3);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="brand-icon">💳</div>
+    <h1>Alke Wallet</h1>
+    <p>Índice de archivos — billetera digital</p>
+  </div>
+
+  <!-- Navigation flow -->
+  <div class="flow-section">
+    <div class="section-label">Flujo de navegación</div>
+    <div class="flow">
+      <span class="flow-step">🔐 login.html</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">🏠 menu.html</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">⬇️ deposit.html</span>
+      <span class="flow-sep">|</span>
+      <span class="flow-step">💸 sendmoney.html</span>
+      <span class="flow-sep">|</span>
+      <span class="flow-step">📋 transactions.html</span>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards-grid">
+
+    <a class="card-link" href="login.html">
+      <div class="card-icon">🔐</div>
+      <div class="card-name">Inicio de sesión</div>
+      <div class="card-file">login.html</div>
+      <div class="card-desc">Autenticación con email y contraseña. Cualquier credencial válida concede acceso al sistema.</div>
+      <span class="card-badge badge-auth">Autenticación</span>
+    </a>
+
+    <a class="card-link" href="menu.html">
+      <div class="card-icon">🏠</div>
+      <div class="card-name">Menú principal</div>
+      <div class="card-file">menu.html</div>
+      <div class="card-desc">Panel central con saldo disponible, acciones rápidas y resumen de depósitos y envíos realizados.</div>
+      <span class="card-badge badge-main">Pantalla principal</span>
+    </a>
+
+    <a class="card-link" href="deposit.html">
+      <div class="card-icon">⬇️</div>
+      <div class="card-name">Depositar fondos</div>
+      <div class="card-file">deposit.html</div>
+      <div class="card-desc">Carga saldo mediante montos rápidos o personalizados. Guarda la transacción y actualiza el balance.</div>
+      <span class="card-badge badge-ops">Operación</span>
+    </a>
+
+    <a class="card-link" href="sendmoney.html">
+      <div class="card-icon">💸</div>
+      <div class="card-name">Enviar dinero</div>
+      <div class="card-file">sendmoney.html</div>
+      <div class="card-desc">Transferencias a contactos guardados. Permite agregar nuevos destinatarios con CBU y alias.</div>
+      <span class="card-badge badge-ops">Operación</span>
+    </a>
+
+    <a class="card-link" href="transactions.html">
+      <div class="card-icon">📋</div>
+      <div class="card-name">Movimientos</div>
+      <div class="card-file">transactions.html</div>
+      <div class="card-desc">Historial filtrable de depósitos, transferencias y compras con totales de ingresos y egresos.</div>
+      <span class="card-badge badge-query">Consulta</span>
+    </a>
+
+  </div>
+
+  <div class="footer">"Alke Wallet"· Proyecto demo · 2025</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</body>
+</html>

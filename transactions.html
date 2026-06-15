@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alke Wallet – Últimos movimientos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root { --bg:       #75246E;
+      --surface:  #E6199F;
+      --border:   #F5F5F5;
+      --accent:   #0A0A0A;
+      --accent2:  #0A0A0A;
+      --success:  #F5F5F5;
+      --danger:   #F5F5F5;
+      --text:     #F5F5F5;
+      --muted:    #0A0A0A }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; padding-bottom: 3rem; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .back-btn { background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--muted); padding: .3rem .7rem; cursor: pointer; font-size: .85rem; transition: color .2s; }
+    .back-btn:hover { color: var(--text); }
+    .page-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; }
+
+    .container-main { max-width: 540px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* summary bar */
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-bottom: 2rem; }
+    .sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: .9rem 1rem; }
+    .sum-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
+    .sum-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; }
+    .sum-val.green  { color: #4ade80; }
+    .sum-val.red    { color: #f87171; }
+    .sum-val.white  { color: var(--text); }
+
+    /* filter bar */
+    .filter-bar { display: flex; gap: .6rem; align-items: center; margin-bottom: 1.4rem; flex-wrap: wrap; }
+    .filter-bar label { font-size: .8rem; color: var(--muted); white-space: nowrap; margin: 0; }
+    select.form-select {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); padding: .55rem 1rem; font-size: .88rem; cursor: pointer;
+      flex: 1; min-width: 160px;
+    }
+    select.form-select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(79,142,247,.15); }
+    .count-badge { background: var(--border); border-radius: 20px; padding: .2rem .7rem; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+
+    /* transaction list */
+    #txList { }
+    .tx-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: .65rem;
+      display: flex; align-items: center; gap: 1rem;
+      animation: fadeSlide .2s ease;
+    }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .tx-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .tx-icon.deposito      { background: rgba(34,197,94,.15); }
+    .tx-icon.transferencia { background: rgba(239,68,68,.12); }
+    .tx-icon.compra        { background: rgba(251,146,60,.12); }
+    .tx-body { flex: 1; min-width: 0; }
+    .tx-desc { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-meta { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+    .tx-type { display: inline-block; border-radius: 6px; padding: .1rem .5rem; font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .tx-type.deposito      { background: rgba(34,197,94,.15);  color: #4ade80; }
+    .tx-type.transferencia { background: rgba(239,68,68,.12);  color: #f87171; }
+    .tx-type.compra        { background: rgba(251,146,60,.12); color: #fb923c; }
+    .tx-amount { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; text-align: right; flex-shrink: 0; }
+    .tx-amount.deposito      { color: #4ade80; }
+    .tx-amount.transferencia { color: #f87171; }
+    .tx-amount.compra        { color: #fb923c; }
+
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .empty-state p { font-size: .9rem; }
+  </style>
+</head>
+<body>
+<div class="topbar">
+  <button class="back-btn" id="backBtn">← Volver</button>
+  <span class="page-title">Últimos movimientos</span>
+</div>
+
+<div class="container-main">
+  <!-- Summary -->
+  <div class="summary">
+    <div class="sum-card">
+      <div class="sum-label">Ingresos</div>
+      <div class="sum-val green" id="sumIn">$0</div>
+    </div>
+    <div class="sum-card">
+      <div class="rest-label">Egresos</div>
+      <div class="rest-label red" id="sumOut">$0</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Operaciones</div>
+      <div class="sum-val white" id="sumCount">0</div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-bar">
+    <label for="txFilter">Filtrar por tipo:</label>
+    <select id="txFilter" class="form-select">
+      <option value="todos">Todos los movimientos</option>
+      <option value="deposito">Depósitos</option>
+      <option value="transferencia">Transferencias enviadas</option>
+      <option value="compra">Compras</option>
+    </select>
+    <span class="count-badge" id="countBadge">0 registros</span>
+  </div>
+
+  <!-- List -->
+  <div id="txList"></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  if (!localStorage.getItem('walletUser')) { window.location.href = 'login.html'; }
+
+  $('#backBtn').click(function () { window.location.href = 'menu.html'; });
+
+  // Fictional base transactions merged with real ones
+  const listaTransacciones = [
+    { id: 100, tipo: 'compra',        monto: 3200,  descripcion: 'Supermercado Día',      fecha: '01/06/2025', hora: '10:15' },
+    { id: 101, tipo: 'deposito',      monto: 50000, descripcion: 'Sueldo junio',           fecha: '01/06/2025', hora: '09:00' },
+    { id: 102, tipo: 'transferencia', monto: 8500,  descripcion: 'Pago alquiler → Ramos',  fecha: '02/06/2025', hora: '11:30' },
+    { id: 103, tipo: 'compra',        monto: 1450,  descripcion: 'Netflix suscripción',    fecha: '03/06/2025', hora: '00:01' },
+    { id: 104, tipo: 'deposito',      monto: 5000,  descripcion: 'Reintegro banco',        fecha: '04/06/2025', hora: '14:22' },
+    { id: 105, tipo: 'transferencia', monto: 2000,  descripcion: 'Préstamo → Ana López',   fecha: '05/06/2025', hora: '16:45' },
+    { id: 106, tipo: 'compra',        monto: 7800,  descripcion: 'Farmacia central',       fecha: '06/06/2025', hora: '08:10' },
+  ];
+
+  // Merge with real localStorage transactions (real ones first)
+  const realTxs = JSON.parse(localStorage.getItem('walletTransactions') || '[]');
+  const allTxs  = [...realTxs, ...listaTransacciones];
+
+  // Summary totals
+  const totalIn  = allTxs.filter(t => t.tipo === 'deposito').reduce((s, t) => s + t.monto, 0);
+  const totalOut = allTxs.filter(t => t.tipo !== 'deposito').reduce((s, t) => s + t.monto, 0);
+  $('#sumIn').text('$'    + totalIn.toLocaleString('es-AR'));
+  $('#sumOut').text('$'   + totalOut.toLocaleString('es-AR'));
+  $('#sumCount').text(allTxs.length);
+
+  function getTipoLabel(tipo) {
+    const map = { deposito: 'Depósito', transferencia: 'Transferencia', compra: 'Compra' };
+    return map[tipo] || tipo;
+  }
+  function getTipoEmoji(tipo) {
+    const map = { deposito: '⬇️', transferencia: '💸', compra: '🛒' };
+    return map[tipo] || '💳';
+  }
+
+  function mostrarUltimosMovimientos(filtro) {
+    const filtered = filtro === 'todos' ? allTxs : allTxs.filter(t => t.tipo === filtro);
+    const $list = $('#txList');
+    $list.empty();
+
+    $('#countBadge').text(filtered.length + ' registro' + (filtered.length !== 1 ? 's' : ''));
+
+    if (filtered.length === 0) {
+      $list.html(
+        '<div class="empty-state">' +
+          '<div class="icon">🔍</div>' +
+          '<p>No hay movimientos de este tipo todavía.</p>' +
+        '</div>'
+      );
+      return;
+    }
+
+    filtered.forEach(function (tx) {
+      const sign = tx.tipo === 'deposito' ? '+' : '-';
+      $list.append(
+        '<div class="tx-card">' +
+          '<div class="tx-icon ' + tx.tipo + '">' + getTipoEmoji(tx.tipo) + '</div>' +
+          '<div class="tx-body">' +
+            '<div class="tx-desc">' + tx.descripcion + '</div>' +
+            '<div class="tx-meta">' +
+              '<span class="tx-type ' + tx.tipo + '">' + getTipoLabel(tx.tipo) + '</span>' +
+              ' &nbsp; ' + tx.fecha + ' · ' + tx.hora +
+            '</div>' +
+          '</div>' +
+          '<div class="tx-amount ' + tx.tipo + '">' + sign + '$' + tx.monto.toLocaleString('es-AR') + '</div>' +
+        '</div>'
+      );
+    });
+  }
+
+  // Initial render
+  mostrarUltimosMovimientos('todos');
+
+  // Filter change with jQuery
+  $('#txFilter').change(function () {
+    mostrarUltimosMovimientos($(this).val());
+  });
+</script>
+</body>
+</html>
